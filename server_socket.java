@@ -12,6 +12,7 @@ public class server_socket {
     private int PORT = 8080;
     private InetAddress serverAddress;
     private Scanner in = new Scanner(System.in);
+    private Dati dati = new Dati();
 
     server_socket() {
        startServer();
@@ -25,7 +26,7 @@ public class server_socket {
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                server_thread thread = new server_thread(clientSocket, this.serverSocket);
+                server_thread thread = new server_thread(clientSocket,dati);
                 thread.start();
             }
         } catch (Exception e) {
