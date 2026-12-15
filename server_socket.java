@@ -25,8 +25,8 @@ public class server_socket {
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                System.out.println("Client connesso (" + clientSocket.getInetAddress().getHostAddress()+ ":" + clientSocket.getPort() + ")");
-                clientSocket.close();
+                server_thread thread = new server_thread(clientSocket, this.serverSocket);
+                thread.start();
             }
         } catch (Exception e) {
             e.printStackTrace();
