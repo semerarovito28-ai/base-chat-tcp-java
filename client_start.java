@@ -70,6 +70,10 @@ public class client_start {
             while(t.isAlive()) {
                 // Read the next incoming message line from the server
                 String message = input.readLine();
+                // The server has cloded the connection or sent a null message, exit the loop
+                if (message == null) {
+                    break; 
+                }
                 // Split the message into sender and content parts using ";"
                 String[] parts = message.split(";");
                 // Print the formatted message to the console

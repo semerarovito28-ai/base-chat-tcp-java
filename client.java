@@ -1,7 +1,7 @@
 // Client entry-point class containing server connection settings
 public class client {
     // IP address of the server to connect to
-    private static String serverAddress = "192.168.1.93";
+    private static String serverAddress = "127.0.0.1";
     // TCP port number on which the server is listening
     private static int serverPort = 8080;
 
